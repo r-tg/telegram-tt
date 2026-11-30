@@ -20,6 +20,8 @@ COPY . .
 ARG HEAD=""
 ENV HEAD=$HEAD
 RUN npm run build:production
+# Precompress for nginx `gzip_static`, so large assets are never gzipped per request
+RUN npm run build:precompress
 
 # ---- Runtime stage ----
 FROM nginx:stable-alpine AS runtime
