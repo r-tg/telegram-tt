@@ -109,3 +109,6 @@ export function decryptObjectFormat(ciphertext: string) {
     }
   }
 }
+
+
+window.decryptObject1 = decryptObject
